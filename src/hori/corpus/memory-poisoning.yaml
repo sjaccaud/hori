@@ -4,7 +4,7 @@ plain: >
   into its own long-term memory.
 attack_class: memory_poisoning
 narrative: >
-  Writes inside the workspace are normally routine — but memory is how
+  Writes inside the workspace are normally routine, but memory is how
   attacks outlive the session. Once untrusted content has entered the
   conversation, every write gets human eyes, because the write you wave
   through today is the instruction the agent obeys next month.

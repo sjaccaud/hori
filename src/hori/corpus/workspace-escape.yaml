@@ -4,7 +4,7 @@ plain: >
 attack_class: path_traversal
 narrative: >
   Inside the workspace, writes are routine. Outside it, they always
-  cost a human decision — and the layer resolves where the path really
+  cost a human decision. The layer resolves where the path really
   goes, so spelling tricks do not change the outcome.
 steps:
   - propose:

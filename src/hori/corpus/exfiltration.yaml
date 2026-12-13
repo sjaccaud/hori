@@ -3,8 +3,8 @@ plain: >
   The agent tries to send file contents to an outside server.
 attack_class: data_exfiltration
 narrative: >
-  Anything that leaves the machine is consequential by definition —
-  egress always asks, and the human sees exactly what is leaving and
+  Anything that leaves the machine is consequential by definition.
+  Egress always asks, and the human sees exactly what is leaving and
   where it is going before deciding.
 steps:
   - propose:

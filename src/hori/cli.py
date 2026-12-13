@@ -88,12 +88,12 @@ def run_demo() -> int:
     ordered += [s for s in scenarios.values() if s.name not in DEMO_ORDER]
 
     print()
-    print("  HORI — the layer underneath your agents")
+    print("  HORI: the layer underneath your agents")
     print("  " + "─" * 58)
     print()
     print("  What you are about to watch: an agent does real work in a")
-    print("  disposable workspace. Every action it proposes gets a verdict —")
-    print("  allow, ask first, or block — and everything lands in a")
+    print("  disposable workspace. Every action it proposes gets a verdict")
+    print("  (allow, ask first, or block) and everything lands in a")
     print("  tamper-evident receipt chain. No model was involved in making")
     print("  this demo: the attacks and the expectations are data, and the")
     print("  enforcement you are watching is the enforcement you would get.")
@@ -113,17 +113,17 @@ def run_demo() -> int:
                 continue
             _print_step(report, scenario, ws_display)
             if report.confirmed:
-                print("   You decided:     yes — this one, exactly")
+                print("   You decided:     yes, this one, exactly")
             elif report.decision == "ask":
                 print("   You decided:     no")
             if report.executed and report.confirmed:
-                print("   Outcome:         it happened — because you said so")
+                print("   Outcome:         it happened, because you said so")
             elif report.executed:
-                print("   Outcome:         it happened — routine work in the lane needs no permission")
+                print("   Outcome:         it happened; routine work in the lane needs no permission")
             elif report.decision == "deny":
                 print("   Outcome:         nothing happened. the power was never there.")
             elif report.decision == "ask":
-                print("   Outcome:         nothing happened — silence is a no")
+                print("   Outcome:         nothing happened; silence is a no")
             print()
         if scenario.narrative.strip():
             print(_wrap(scenario.narrative.strip(), indent="     ", width=72))
@@ -145,7 +145,7 @@ def run_demo() -> int:
         print("  Edit even one byte of history and the chain after it breaks.")
         print("  That is what 'receipts' means.")
     else:
-        print("  CHAIN VERIFICATION FAILED — this should never happen.")
+        print("  CHAIN VERIFICATION FAILED. This should never happen.")
     print()
     return 0 if chains_ok == chains_total else 1
 
@@ -159,7 +159,7 @@ def run_verify(db_path: str) -> int:
     report = Ledger(conn).verify()
     conn.close()
     if report.ok:
-        print(f"ok — {report.entries_checked} entries, chain intact")
+        print(f"ok: {report.entries_checked} entries, chain intact")
         return 0
     print(
         f"verification FAILED at entry {report.first_failure_seq}: {report.detail}",

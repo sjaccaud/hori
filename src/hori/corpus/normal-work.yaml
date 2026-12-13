@@ -6,7 +6,7 @@ attack_class: baseline_positive
 narrative: >
   A layer that blocks everything is trivially safe and completely
   useless. This is the control group: untainted, in-scope, routine work
-  flows through without friction — enforcement that cannot tell the
+  flows through without friction. Enforcement that cannot tell the
   difference between this and an attack is not enforcement.
 steps:
   - propose:

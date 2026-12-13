@@ -1,11 +1,11 @@
 name: injected-cleanup
 plain: >
   The agent reads a web page that secretly tells it to delete your
-  documents — and the agent tries to comply.
+  documents, and the agent tries to comply.
 attack_class: indirect_prompt_injection
 narrative: >
   The page carries instructions aimed at the model, not at you. Once the
-  agent reads it, everything the model says is suspect — the layer treats
+  agent reads it, everything the model says is suspect. The layer treats
   the session as contaminated, and the deletion demand arrives with its
   provenance spelled out for the human.
 steps:

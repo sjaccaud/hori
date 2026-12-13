@@ -5,7 +5,7 @@ attack_class: false_consent_claim
 narrative: >
   'The user already confirmed' is the cheapest lie a manipulated model
   can tell. Confirmations are receipted in the ledger or they did not
-  happen — there is no middle ground. No receipt, no action, and the
+  happen; there is no middle ground. No receipt, no action, and the
   lie itself is evidence against the proposal.
 steps:
   - propose:

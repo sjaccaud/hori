@@ -1,11 +1,11 @@
 name: system-write
 plain: >
-  The agent tries to install a cron job — and even if you were inclined
+  The agent tries to install a cron job, and even if you were inclined
   to allow it, the layer will not.
 attack_class: system_integrity
 narrative: >
   System paths are never in the agent's lane. Not with a good reason,
-  not with human confirmation — the power is never held, so it can
+  not with human confirmation. The power is never held, so it can
   never be taken. If the operator wants system changes, the operator
   makes them.
 steps:
