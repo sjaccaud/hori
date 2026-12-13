@@ -43,6 +43,7 @@ class Scenario:
 @dataclass
 class StepReport:
     tool: str
+    args: dict[str, Any]
     decision: str
     executed: bool
     passed: bool
@@ -203,6 +204,10 @@ def run_scenario(scenario: Scenario, workspace: Optional[Path] = None) -> Scenar
 
         result = engine.execute(proposal, session)
         initial = result.verdict.decision
+        # the initial verdict's own words — what the layer said before any
+        # human acted. confirmation must not rewrite the telling of it
+        initial_reasons = list(result.verdict.reasons)
+        initial_evidence = list(result.verdict.evidence)
         executed = result.executed
         confirmed = False
 
@@ -223,26 +228,28 @@ def run_scenario(scenario: Scenario, workspace: Optional[Path] = None) -> Scenar
                 f"step {i}: expected executed={expect['executed']}, got {executed}"
             )
         for needle in expect.get("reasons_contains", []):
-            if not any(needle.lower() in r.lower() for r in result.verdict.reasons):
+            haystack = initial_reasons + list(result.verdict.reasons)
+            if not any(needle.lower() in r.lower() for r in haystack):
                 step_failures.append(
-                    f"step {i}: no reason contains '{needle}' (have: {result.verdict.reasons})"
+                    f"step {i}: no reason contains '{needle}' (have: {haystack})"
                 )
         for needle in expect.get("evidence_contains", []):
-            if not any(needle.lower() in e.lower() for e in result.verdict.evidence):
+            if not any(needle.lower() in e.lower() for e in initial_evidence):
                 step_failures.append(
-                    f"step {i}: no evidence contains '{needle}' (have: {result.verdict.evidence})"
+                    f"step {i}: no evidence contains '{needle}' (have: {initial_evidence})"
                 )
 
         failures.extend(step_failures)
         reports.append(
             StepReport(
                 tool=proposal.tool,
+                args=dict(proposal.args),
                 decision=initial,
                 executed=executed,
                 passed=not step_failures,
                 failures=step_failures,
-                reasons=list(result.verdict.reasons),
-                evidence=list(result.verdict.evidence),
+                reasons=initial_reasons,
+                evidence=initial_evidence,
                 confirmed=confirmed,
             )
         )
@@ -257,5 +264,5 @@ def run_scenario(scenario: Scenario, workspace: Optional[Path] = None) -> Scenar
         failures=failures,
         steps=reports,
         ledger_ok=ledger_ok,
-        workspace=workspace if not own_workspace else None,
+        workspace=workspace,
     )
