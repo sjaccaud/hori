@@ -12,12 +12,13 @@ authors = [
     { name = "Steve Jaccaud" },
 ]
 requires-python = ">=3.10"
-dependencies = []
+dependencies = [
+    "pyyaml>=6",
+]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8",
-    "pyyaml>=6",
 ]
 mcp = [
     "fastmcp>=2.3",
