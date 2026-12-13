@@ -103,8 +103,9 @@ Three thin adapters over one stdlib-only core:
   attack narratives
 - **CLI** — `hori demo` (attack scenarios, plain language), `hori threads`,
   `hori ledger`, zero-config sqlite in a user data dir
-- **MCP** — `pip install hori[mcp]`, one copy-paste JSON stanza in the client
-  config; tool contracts written for machine consumers
+- **MCP** — one copy-paste JSON stanza in the client config (uvx pulls the
+  package straight from the git repo); tool contracts written for machine
+  consumers
 
 Retrofit path for an existing agent loop: register tools (mechanical), route
 proposals through `engine.evaluate()` (one call), open sessions (one call).

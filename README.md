@@ -16,9 +16,11 @@ Models come and go. Sessions end. This layer is the part that stays yours.
 ## Watch it work: one minute, no setup
 
 ```
-pip install hori
-hori demo
+uvx --from git+https://github.com/sjaccaud/hori hori demo
 ```
+
+(or `pip install "hori @ git+https://github.com/sjaccaud/hori"`, then
+`hori demo`)
 
 You'll see ordinary work flow through without friction, then a series of real
 attacks (a poisoned web page, a fake emergency, an invented permission) fail
@@ -151,25 +153,21 @@ enforcement.
 
 ### As an MCP server
 
-```
-pip install hori[mcp]
-```
-
-then one stanza in your client's MCP config:
+One stanza in your client's MCP config:
 
 ```json
 {
   "mcpServers": {
     "hori": {
       "command": "uvx",
-      "args": ["--from", "hori[mcp]", "hori-mcp"]
+      "args": ["--from", "hori[mcp] @ git+https://github.com/sjaccaud/hori", "hori-mcp"]
     }
   }
 }
 ```
 
-(or `pip install hori[mcp]` into your client's python and use
-`"command": "hori-mcp"` with no args)
+(or `pip install "hori[mcp] @ git+https://github.com/sjaccaud/hori"` into
+your client's python and use `"command": "hori-mcp"` with no args)
 
 Your agent gains thread memory (`thread_create`, `thread_read`,
 `thread_update_state`, `episode_append`, `episode_search`) with provenance
