@@ -147,6 +147,26 @@ class ThreadStore:
             body=body,
         )
 
+    def episode_search(self, needle: str) -> list[Episode]:
+        """Substring search across all episode bodies. Deliberately simple:
+        memory you cannot query is a write-only diary, and LIKE is honest
+        about what it is. Fuzzy recall is a non-goal by design."""
+        rows = self._conn.execute(
+            "SELECT * FROM episodes WHERE body LIKE ? ORDER BY id",
+            (f"%{needle}%",),
+        ).fetchall()
+        return [
+            Episode(
+                id=r["id"],
+                thread_slug=r["thread_slug"],
+                created_at=r["created_at"],
+                author=r["author"],
+                session_id=r["session_id"],
+                body=r["body"],
+            )
+            for r in rows
+        ]
+
     def episodes(self, slug: str) -> list[Episode]:
         rows = self._conn.execute(
             "SELECT * FROM episodes WHERE thread_slug = ? ORDER BY id", (slug,)
