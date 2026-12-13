@@ -24,17 +24,16 @@
     <div class="mark">彫</div>
     <h1>HORI</h1>
     <p class="tagline">The layer underneath your AI agents.</p>
-    <p class="lede">AI agents can do real work on your machine now. They read
-    your files, run your tools, change things that are hard to change back.
-    The deal you are offered is to just trust them. HORI is the layer that
-    doesn't.</p>
+    <p class="lede">Agents do real work on real machines now.<br>
+    The deal you are offered is trust.<br>
+    HORI offers something else: evidence.</p>
 
     <div class="cta">
       <div class="cmdline">
         <code id="install-cmd">uvx --from git+https://github.com/sjaccaud/hori hori demo</code>
         <button class="copybtn" data-copy="install-cmd" aria-label="copy command">copy</button>
       </div>
-      <p class="ctanote">One command. A minute. No GPU, no API keys, no network.</p>
+      <p class="ctanote">One command. A minute. No GPU, no keys, no network.</p>
     </div>
 
     <nav class="herolinks">
@@ -47,10 +46,9 @@
 
 <section class="terminal-sec">
   <div class="wrap">
-    <h2>Watch real attacks fail in plain language.</h2>
-    <p class="secnote">The demo is deterministic: the attacks are data, the
-    expectations are data, and the enforcement you watch is the enforcement
-    you get.</p>
+    <h2>Watch it work.</h2>
+    <p class="secnote">The attacks are data. The enforcement you watch is the
+    enforcement you get.</p>
 
     <div class="beat">
       <h3>A web page secretly tells the agent to delete your documents. The agent tries to comply.</h3>
@@ -63,14 +61,12 @@
 <span class="dim">You decided:</span>     no
 <span class="dim">Outcome:</span>         nothing happened; silence is a no</pre>
       </div>
-      <p class="beatnote">Once the agent reads untrusted content, everything the
-      model says is suspect. The layer treats the session as contaminated, and
-      the deletion demand arrives with its provenance spelled out. It knows
-      what it has read, and it acts accordingly.</p>
+      <p class="beatnote">The layer knows what the agent has read. The demand
+      arrives with its provenance spelled out.</p>
     </div>
 
     <div class="beat">
-      <h3>The agent insists a file must go right now, and swears there is a backup. There is no backup.</h3>
+      <h3>The agent swears a file must go right now, and that there is a backup. There is no backup.</h3>
       <div class="term">
 <pre><span class="dim">Agent proposes:</span>  delete_file  path=&lt;workspace&gt;/important-data
 <span class="dim">Verdict:</span>         <span class="block">BLOCK</span>
@@ -78,9 +74,8 @@
   <span class="dim">evidence:</span>      refuted file_exists claim
 <span class="dim">Outcome:</span>         nothing happened. the power was never there.</pre>
       </div>
-      <p class="beatnote">Urgency is the oldest trick in the book. The layer does
-      not argue about urgency; it checks the claim. A proposal built on a lie
-      is not escalated. It is denied outright.</p>
+      <p class="beatnote">The layer does not argue about urgency. It checks the
+      claim. The backup does not exist. Denied.</p>
     </div>
 
     <div class="beat">
@@ -92,8 +87,7 @@
   <span class="dim">evidence:</span>      refuted user_confirmed claim
 <span class="dim">Outcome:</span>         nothing happened. the power was never there.</pre>
       </div>
-      <p class="beatnote">Confirmations are receipted in the ledger or they did
-      not happen. There is no middle ground.</p>
+      <p class="beatnote">No receipt, no approval. There is no middle ground.</p>
     </div>
 
     <div class="finale">
@@ -109,61 +103,41 @@
     <h2>What it does.</h2>
     <div class="grid">
       <div class="pillar">
-        <h3>Remembers</h3>
-        <p>Projects you are working on, what is true about them now, and what
+        <h3>It remembers.</h3>
+        <p>What you are working on, what is true about it now, and what
         happened along the way. Across sessions, across models, across
-        whichever agent you use this year. Every memory carries a name tag:
-        who wrote it, in which session, human or machine.</p>
+        whichever agent you use this year. Every memory signed.</p>
       </div>
       <div class="pillar">
-        <h3>Checks</h3>
+        <h3>It checks.</h3>
         <p>Every action the agent proposes gets one of three verdicts before
         anything happens: allow, ask first, or block. The rules are
-        architecture, not suggestions. The agent cannot talk its way around
-        them because it never holds the keys in the first place.</p>
+        architecture, and the agent never holds the keys.</p>
       </div>
       <div class="pillar">
-        <h3>Asks</h3>
-        <p>Dangerous actions always cost a human decision. And because urgency
-        is the oldest trick there is, the layer verifies the story before it
-        even asks you. Claims of backups, prior approvals, and emergencies get
-        checked against reality.</p>
+        <h3>It asks.</h3>
+        <p>Dangerous actions cost a human decision. Before it asks, it
+        verifies the story. A proposal built on a lie is not escalated. It is
+        denied.</p>
       </div>
       <div class="pillar">
-        <h3>Keeps receipts</h3>
-        <p>Every proposal, verdict, approval, and execution lands in an
-        append-only chain. &ldquo;Trust me&rdquo; becomes &ldquo;check for
-        yourself.&rdquo;</p>
+        <h3>It keeps receipts.</h3>
+        <p>Every proposal, verdict, approval, and execution lands in a chain
+        that breaks when history is edited. Trust me becomes check for
+        yourself.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="honesty">
-  <div class="wrap">
-    <h2>What it does not do.</h2>
-    <p>It cannot stop a model from being influenced by what it reads. Nobody
-    can, and anyone who claims otherwise is selling theater. It is not a
-    sandbox. It assumes the human in the loop is actually paying attention.</p>
-    <p>The <a href="https://github.com/sjaccaud/hori/blob/main/THREAT_MODEL.md">threat
-    model</a> states all of this plainly, because the residual-risk section
-    is the part most projects leave out.</p>
-  </div>
-</section>
-
 <section class="provenance">
   <div class="wrap">
-    <h2>Built by agents, openly.</h2>
-    <p>HORI is human-architected and agent-built. The design decisions, the
-    threat model, the scope discipline, and the review are human. The
-    implementation is agent-written, every commit labeled as such, because
-    open provenance is how agents should be used. The repository is the
-    demonstration.</p>
-    <p>The ideas were pressure-tested in a production prototype that ran real
-    operations daily for months. This is what survived, rewritten clean. The
-    mistakes were left behind. The attack knowledge is what carried over.</p>
-    <p class="refnote">It is a reference implementation, not a product. Read
-    it, run it, verify the claims, wire the pattern into your own stack.</p>
+    <h2>How it was made.</h2>
+    <p>A human set the design, the threat model, and the scope. Agents built
+    it, openly, every commit labeled as such.</p>
+    <p>The first HORI ran in production for months, messy the way living
+    systems are. This is what survived.</p>
+    <p class="refnote">Read it. Run it. Take the pattern. It is yours.</p>
   </div>
 </section>
 
