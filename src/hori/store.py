@@ -56,9 +56,13 @@ CREATE TABLE IF NOT EXISTS episodes (
 """
 
 
-def connect(path: str | Path) -> sqlite3.Connection:
-    """Open (creating if needed) a hori store with schema ensured."""
-    conn = sqlite3.connect(str(path))
+def connect(path: str | Path, **kwargs) -> sqlite3.Connection:
+    """Open (creating if needed) a hori store with schema ensured.
+
+    kwargs pass through to sqlite3.connect — servers that dispatch on
+    worker threads need check_same_thread=False plus serialized access
+    (see mcp_server)."""
+    conn = sqlite3.connect(str(path), **kwargs)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
     return conn
