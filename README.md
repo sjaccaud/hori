@@ -1,6 +1,6 @@
 # HORI
 
-**The layer underneath your AI agents.**
+**The layer underneath your AI agents.** — **[sjaccaud.github.io/hori](https://sjaccaud.github.io/hori/)**
 
 AI agents can do real work on your machine now. They read your files, run
 your tools, change things that are hard to change back. The deal you're
