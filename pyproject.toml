@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hori"
+version = "0.1.0"
+description = "The operating layer for a sovereign AI lab: memory that survives the session, enforcement that doesn't trust the model, and receipts for everything."
+readme = "README.md"
+license = "Apache-2.0"
+authors = [
+    { name = "Steve Jaccaud" },
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pyyaml>=6",
+]
+mcp = [
+    "fastmcp>=2.3",
+]
+
+[project.scripts]
+hori = "hori.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hori"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
