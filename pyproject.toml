@@ -26,6 +26,7 @@ mcp = [
 
 [project.scripts]
 hori = "hori.cli:main"
+hori-mcp = "hori.mcp_server:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/hori"]

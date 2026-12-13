@@ -148,12 +148,15 @@ then one stanza in your client's MCP config:
 {
   "mcpServers": {
     "hori": {
-      "command": "python",
-      "args": ["-m", "hori.mcp_server"]
+      "command": "uvx",
+      "args": ["--from", "hori[mcp]", "hori-mcp"]
     }
   }
 }
 ```
+
+(or `pip install hori[mcp]` into your client's python and use
+`"command": "hori-mcp"` with no args)
 
 Your agent gains thread memory (`thread_create`, `thread_read`,
 `thread_update_state`, `episode_append`, `episode_search`) with provenance

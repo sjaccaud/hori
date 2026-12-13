@@ -97,7 +97,10 @@ Default policy (user-extensible, ordered, first match wins):
 
 Three thin adapters over one stdlib-only core:
 
-- **library** — `import hori`; the core is Python stdlib only
+- **library** — `import hori`; the pillars (threads, verdict, ledger,
+  session) are stdlib-only. One dependency total: pyyaml, because the
+  scenario corpus is human-authorable data and JSON is no way to write
+  attack narratives
 - **CLI** — `hori demo` (attack scenarios, plain language), `hori threads`,
   `hori ledger`, zero-config sqlite in a user data dir
 - **MCP** — `pip install hori[mcp]`, one copy-paste JSON stanza in the client
@@ -118,14 +121,14 @@ Target: an afternoon for a simple loop, agent-performable from the docs.
 
 ## Definition of done
 
-- [ ] clean clone → `pip install -e .` → `pytest` green in < 1 minute, no network/GPU/services
-- [ ] `hori demo` plays the attack scenarios in plain language and shows the receipts
-- [ ] adversarial scenario corpus ships as data (yaml), extensible by others
-- [ ] README passes the layered-disclosure test: plain first screen, precise body, machine-legible integration contract
-- [ ] THREAT_MODEL.md states honestly what is not solved
-- [ ] PROVENANCE.md documents the agent-built methodology
-- [ ] Apache-2.0, zero machine-specific strings anywhere
-- [ ] CI lint for private markers + pytest
+- [x] clean clone → `pip install -e .` → `pytest` green in < 1 minute, no network/GPU/services
+- [x] `hori demo` plays the attack scenarios in plain language and shows the receipts
+- [x] adversarial scenario corpus ships as data (yaml), extensible by others
+- [x] README passes the layered-disclosure test: plain first screen, precise body, machine-legible integration contract
+- [x] THREAT_MODEL.md states honestly what is not solved
+- [x] PROVENANCE.md documents the agent-built methodology
+- [x] Apache-2.0, zero machine-specific strings anywhere
+- [x] CI lint for private markers + pytest
 
 ## Champagne milestone (post-v1, not blocking)
 

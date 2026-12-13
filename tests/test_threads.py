@@ -21,7 +21,7 @@ def store(tmp_path):
 
 def test_create_and_get_roundtrip(store):
     threads, _ = store
-    threads.create("rig-upgrade", "Rig upgrade planning", author="jacko")
+    threads.create("rig-upgrade", "Rig upgrade planning", author="alice")
     t = threads.get("rig-upgrade")
     assert t is not None
     assert t.title == "Rig upgrade planning"
@@ -31,11 +31,11 @@ def test_create_and_get_roundtrip(store):
 
 def test_state_update_is_curated_and_logged(store):
     threads, _ = store
-    threads.create("rig-upgrade", "Rig upgrade", author="jacko")
+    threads.create("rig-upgrade", "Rig upgrade", author="alice")
     threads.update_state(
         "rig-upgrade",
         "GPU2 ordered, arrives Thursday",
-        author="jacko",
+        author="alice",
         session_id="sess-1",
     )
     assert threads.get("rig-upgrade").state_md == "GPU2 ordered, arrives Thursday"
@@ -45,7 +45,7 @@ def test_state_update_is_curated_and_logged(store):
         if e.payload["op"] == "update_state"
     ]
     assert len(updates) == 1
-    assert updates[0].actor == "jacko"
+    assert updates[0].actor == "alice"
     assert updates[0].session_id == "sess-1"
     assert updates[0].payload["slug"] == "rig-upgrade"
 
@@ -59,9 +59,9 @@ def test_state_update_is_curated_and_logged(store):
 
 def test_episodes_are_immutable_ordered_and_attributed(store):
     threads, _ = store
-    threads.create("rig-upgrade", "Rig upgrade", author="jacko")
+    threads.create("rig-upgrade", "Rig upgrade", author="alice")
     threads.append_episode(
-        "rig-upgrade", "Decided on second R9700", author="jacko", session_id="s1"
+        "rig-upgrade", "Decided on second R9700", author="alice", session_id="s1"
     )
     threads.append_episode(
         "rig-upgrade", "Price-checked ASRock vs Sapphire", author="agent:devin", session_id="s1"
@@ -79,9 +79,9 @@ def test_episodes_are_immutable_ordered_and_attributed(store):
 
 def test_list_filters_by_status(store):
     threads, _ = store
-    threads.create("a", "A", author="jacko")
-    threads.create("b", "B", author="jacko")
-    threads.set_status("b", "parked", author="jacko")
+    threads.create("a", "A", author="alice")
+    threads.create("b", "B", author="alice")
+    threads.set_status("b", "parked", author="alice")
     active = threads.list(status="active")
     assert [t.slug for t in active] == ["a"]
     assert len(threads.list()) == 2
@@ -89,8 +89,8 @@ def test_list_filters_by_status(store):
 
 def test_every_memory_write_lands_in_ledger(store):
     threads, _ = store
-    threads.create("a", "A", author="jacko")
-    threads.update_state("a", "state", author="jacko")
+    threads.create("a", "A", author="alice")
+    threads.update_state("a", "state", author="alice")
     threads.append_episode("a", "something happened", author="agent:devin")
 
     kinds = [e.kind for e in threads.ledger.entries()]

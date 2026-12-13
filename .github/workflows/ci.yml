@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: install
+        run: pip install -e ".[dev,mcp]"
+      - name: test — the evidence bar
+        run: pytest -q
+        # no network, no GPU, no services, no credentials. if it can't be
+        # proven on a plain machine, it isn't claimed.
+      - name: demo smoke — the artifact runs
+        run: python -m hori.cli demo > /dev/null
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: private-marker lint — the publication fence
+        run: python3 scripts/lint-private-markers.py
