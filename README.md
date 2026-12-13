@@ -99,6 +99,19 @@ It is also not a sandbox. Kernel isolation, behavioral monitoring, and network
 control are deployment hardening that belongs around this layer, not inside
 it. The design notes cover what we run in production.
 
+## Where it comes from
+
+The first HORI was not this clean. It was a personal agent operating system
+that grew the way living systems do: hundreds of agent-written commits under
+human direction, memory and voice and search and enforcement all running in
+production, all accreting complexity. It still runs its operator's lab
+today.
+
+This repository is what months of that production reality proved out,
+rewritten clean. The mistakes were left behind. The attack knowledge is
+what carried over. One of the roadmap items is migrating that same lab onto
+this core. Eventually the system drinks its own champagne.
+
 ## Use it
 
 ### As a library

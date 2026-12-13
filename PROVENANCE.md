@@ -49,13 +49,22 @@ as the code is.
 
 ## Lineage
 
-The enforcement concepts were developed in production in **HORI**, a
-sovereign personal AI operating layer that has run real operations under
-them daily: confirmation gates, destructive-action escalation, data-flow
-taint tracking, independent state verification for urgent-framed actions,
-and an adversarial test suite of several hundred cases. HORI is the
-designed distillation of those ideas, not a port. The code is new, the
-mistakes were left behind, and the attack knowledge is what carried over.
+HORI did not start here. The first system to carry the name was a sprawling
+personal agent operating system: hundreds of agent-written commits under
+human direction, running real operations daily for months. Memory, voice,
+search, enforcement, consolidation, all in production on one machine, all
+of it carrying the complexity that living systems accrete.
+
+The concepts that matter here were pressure-tested there: confirmation
+gates, destructive-action escalation, session-scoped taint, independent
+verification of urgent-framed justifications, and an adversarial suite of
+hundreds of cases encoding attacks the operator actually red-teamed.
+
+This repository is the distillation, not a port. The code is new. The
+mistakes were left behind. The attack knowledge is what carried over. The
+prototype still runs its operator's lab, and migrating that lab onto this
+core is a public roadmap item: eventually the system drinks its own
+champagne, which is a better proof than any benchmark.
 
 ## Why open provenance
 

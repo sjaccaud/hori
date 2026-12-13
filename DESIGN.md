@@ -1,6 +1,6 @@
 # HORI — Design Contract
 
-*Working name. Final naming is a last-step decision; alternates on the table: `freehold`, `labbench`.*
+*The name is Japanese for carving: the permanent mark. The first system to carry it was the production prototype this repository distills. Naming was deliberately the last decision, not the first.*
 
 ## Thesis
 
