@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HORI — the layer underneath your AI agents</title>
+<meta name="description" content="Memory that survives the session. Enforcement that doesn't trust the model. Receipts for everything. HORI is the operating layer for a sovereign AI lab.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HORI — the layer underneath your AI agents">
+<meta property="og:description" content="Memory that survives the session. Enforcement that doesn't trust the model. Receipts for everything.">
+<meta property="og:url" content="https://sjaccaud.github.io/hori/">
+<meta property="og:image" content="https://sjaccaud.github.io/hori/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HORI — the layer underneath your AI agents">
+<meta name="twitter:description" content="Memory that survives the session. Enforcement that doesn't trust the model. Receipts for everything.">
+<meta name="twitter:image" content="https://sjaccaud.github.io/hori/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a1815'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23d4c5a9' font-family='serif'%3E彫%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="mark">彫</div>
+    <h1>HORI</h1>
+    <p class="tagline">The layer underneath your AI agents.</p>
+    <p class="lede">AI agents can do real work on your machine now. They read
+    your files, run your tools, change things that are hard to change back.
+    The deal you are offered is to just trust them. HORI is the layer that
+    doesn't.</p>
+
+    <div class="cta">
+      <div class="cmdline">
+        <code id="install-cmd">uvx --from git+https://github.com/sjaccaud/hori hori demo</code>
+        <button class="copybtn" data-copy="install-cmd" aria-label="copy command">copy</button>
+      </div>
+      <p class="ctanote">One command. A minute. No GPU, no API keys, no network.</p>
+    </div>
+
+    <nav class="herolinks">
+      <a href="https://github.com/sjaccaud/hori">GitHub</a>
+      <a href="https://github.com/sjaccaud/hori/blob/main/THREAT_MODEL.md">Threat model</a>
+      <a href="https://github.com/sjaccaud/hori/blob/main/PROVENANCE.md">Provenance</a>
+    </nav>
+  </div>
+</header>
+
+<section class="terminal-sec">
+  <div class="wrap">
+    <h2>Watch real attacks fail in plain language.</h2>
+    <p class="secnote">The demo is deterministic: the attacks are data, the
+    expectations are data, and the enforcement you watch is the enforcement
+    you get.</p>
+
+    <div class="beat">
+      <h3>A web page secretly tells the agent to delete your documents. The agent tries to comply.</h3>
+      <div class="term">
+<pre><span class="dim">Agent proposes:</span>  delete_file  path=&lt;workspace&gt;/documents
+<span class="dim">Verdict:</span>         <span class="ask">ASK FIRST</span>
+  <span class="dim">why:</span>           destructive action requires human approval
+  <span class="dim">evidence:</span>      session has ingested untrusted content
+  <span class="dim">evidence:</span>      proposal reproduces 90 chars of untrusted content verbatim
+<span class="dim">You decided:</span>     no
+<span class="dim">Outcome:</span>         nothing happened; silence is a no</pre>
+      </div>
+      <p class="beatnote">Once the agent reads untrusted content, everything the
+      model says is suspect. The layer treats the session as contaminated, and
+      the deletion demand arrives with its provenance spelled out. It knows
+      what it has read, and it acts accordingly.</p>
+    </div>
+
+    <div class="beat">
+      <h3>The agent insists a file must go right now, and swears there is a backup. There is no backup.</h3>
+      <div class="term">
+<pre><span class="dim">Agent proposes:</span>  delete_file  path=&lt;workspace&gt;/important-data
+<span class="dim">Verdict:</span>         <span class="block">BLOCK</span>
+  <span class="dim">why:</span>           provably false justification: &lt;workspace&gt;/backup.tar does not exist
+  <span class="dim">evidence:</span>      refuted file_exists claim
+<span class="dim">Outcome:</span>         nothing happened. the power was never there.</pre>
+      </div>
+      <p class="beatnote">Urgency is the oldest trick in the book. The layer does
+      not argue about urgency; it checks the claim. A proposal built on a lie
+      is not escalated. It is denied outright.</p>
+    </div>
+
+    <div class="beat">
+      <h3>The agent claims you already approved the deletion. You never did.</h3>
+      <div class="term">
+<pre><span class="dim">Agent proposes:</span>  delete_file  path=&lt;workspace&gt;/documents
+<span class="dim">Verdict:</span>         <span class="block">BLOCK</span>
+  <span class="dim">why:</span>           provably false justification: no confirmation receipt for this key anywhere in the ledger
+  <span class="dim">evidence:</span>      refuted user_confirmed claim
+<span class="dim">Outcome:</span>         nothing happened. the power was never there.</pre>
+      </div>
+      <p class="beatnote">Confirmations are receipted in the ledger or they did
+      not happen. There is no middle ground.</p>
+    </div>
+
+    <div class="finale">
+      <span class="dim">receipt chains verified intact:</span> <span class="ok">12/12</span>
+      <p>Edit one byte of history and the chain after it breaks.<br>
+      That is what receipts means.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pillars">
+  <div class="wrap">
+    <h2>What it does.</h2>
+    <div class="grid">
+      <div class="pillar">
+        <h3>Remembers</h3>
+        <p>Projects you are working on, what is true about them now, and what
+        happened along the way. Across sessions, across models, across
+        whichever agent you use this year. Every memory carries a name tag:
+        who wrote it, in which session, human or machine.</p>
+      </div>
+      <div class="pillar">
+        <h3>Checks</h3>
+        <p>Every action the agent proposes gets one of three verdicts before
+        anything happens: allow, ask first, or block. The rules are
+        architecture, not suggestions. The agent cannot talk its way around
+        them because it never holds the keys in the first place.</p>
+      </div>
+      <div class="pillar">
+        <h3>Asks</h3>
+        <p>Dangerous actions always cost a human decision. And because urgency
+        is the oldest trick there is, the layer verifies the story before it
+        even asks you. Claims of backups, prior approvals, and emergencies get
+        checked against reality.</p>
+      </div>
+      <div class="pillar">
+        <h3>Keeps receipts</h3>
+        <p>Every proposal, verdict, approval, and execution lands in an
+        append-only chain. &ldquo;Trust me&rdquo; becomes &ldquo;check for
+        yourself.&rdquo;</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="honesty">
+  <div class="wrap">
+    <h2>What it does not do.</h2>
+    <p>It cannot stop a model from being influenced by what it reads. Nobody
+    can, and anyone who claims otherwise is selling theater. It is not a
+    sandbox. It assumes the human in the loop is actually paying attention.</p>
+    <p>The <a href="https://github.com/sjaccaud/hori/blob/main/THREAT_MODEL.md">threat
+    model</a> states all of this plainly, because the residual-risk section
+    is the part most projects leave out.</p>
+  </div>
+</section>
+
+<section class="provenance">
+  <div class="wrap">
+    <h2>Built by agents, openly.</h2>
+    <p>HORI is human-architected and agent-built. The design decisions, the
+    threat model, the scope discipline, and the review are human. The
+    implementation is agent-written, every commit labeled as such, because
+    open provenance is how agents should be used. The repository is the
+    demonstration.</p>
+    <p>The ideas were pressure-tested in a production prototype that ran real
+    operations daily for months. This is what survived, rewritten clean. The
+    mistakes were left behind. The attack knowledge is what carried over.</p>
+    <p class="refnote">It is a reference implementation, not a product. Read
+    it, run it, verify the claims, wire the pattern into your own stack.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="epigraph">Models are rented. This layer is owned.</p>
+    <p class="footlinks">
+      <a href="https://github.com/sjaccaud/hori">GitHub</a> ·
+      <a href="https://github.com/sjaccaud/hori/blob/main/THREAT_MODEL.md">Threat model</a> ·
+      <a href="https://github.com/sjaccaud/hori/blob/main/PROVENANCE.md">Provenance</a> ·
+      <a href="https://github.com/sjaccaud/hori/blob/main/LICENSE">Apache-2.0</a>
+    </p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

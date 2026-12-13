@@ -1,0 +1,300 @@
+/* HORI landing — carved, dark, terminal-native. No external assets. */
+
+:root {
+  --bg: #141210;
+  --bg-raised: #1c1915;
+  --bg-term: #0d0c0a;
+  --ink: #e8e0d0;
+  --ink-dim: #9a8f7a;
+  --ink-faint: #6b6152;
+  --stone: #d4c5a9;
+  --line: #353026;
+  --ok: #8db580;
+  --ask: #d9a441;
+  --block: #c4553c;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── hero ── */
+
+.hero {
+  padding: 96px 0 72px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(212, 197, 169, 0.05), transparent),
+    var(--bg);
+}
+
+.mark {
+  font-family: var(--serif);
+  font-size: 44px;
+  color: var(--stone);
+  opacity: 0.75;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(56px, 9vw, 88px);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--stone);
+  line-height: 1;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.6), 0 -1px 0 rgba(212,197,169,0.08);
+}
+
+.tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(19px, 3vw, 23px);
+  color: var(--ink-dim);
+  margin-top: 14px;
+}
+
+.lede {
+  max-width: 560px;
+  margin: 32px auto 0;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.cta { margin-top: 40px; }
+
+.cmdline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-term);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 16px;
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.cmdline code {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  color: var(--ok);
+  word-break: break-all;
+}
+
+.copybtn {
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--ink-dim);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.copybtn:hover { color: var(--stone); border-color: var(--stone); }
+.copybtn.copied { color: var(--ok); border-color: var(--ok); }
+
+.ctanote {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--ink-faint);
+}
+
+.herolinks {
+  margin-top: 32px;
+  font-size: 15px;
+}
+
+.herolinks a {
+  color: var(--ink-dim);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+  margin: 0 12px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.herolinks a:hover { color: var(--stone); border-color: var(--stone); }
+
+/* ── sections ── */
+
+section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+
+h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(26px, 4.5vw, 34px);
+  color: var(--stone);
+  margin-bottom: 18px;
+  letter-spacing: 0.02em;
+}
+
+.secnote {
+  color: var(--ink-dim);
+  margin-bottom: 40px;
+  max-width: 600px;
+}
+
+/* ── terminal beats ── */
+
+.beat { margin-bottom: 44px; }
+
+.beat h3 {
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 12px;
+  max-width: 600px;
+}
+
+.term {
+  background: var(--bg-term);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+  overflow-x: auto;
+}
+
+.term pre {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink);
+  white-space: pre;
+}
+
+.dim { color: var(--ink-faint); }
+.ok { color: var(--ok); }
+.ask { color: var(--ask); font-weight: 700; }
+.block { color: var(--block); font-weight: 700; }
+
+.beatnote {
+  margin-top: 12px;
+  font-size: 15.5px;
+  color: var(--ink-dim);
+  max-width: 600px;
+}
+
+.finale {
+  margin-top: 48px;
+  padding: 24px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 14px;
+  text-align: center;
+}
+
+.finale .ok { font-size: 18px; font-weight: 700; }
+
+.finale p {
+  margin-top: 10px;
+  color: var(--ink-dim);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ── pillars ── */
+
+.pillars .grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 36px;
+}
+
+.pillar h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 21px;
+  color: var(--stone);
+  margin-bottom: 8px;
+}
+
+.pillar p {
+  font-size: 15.5px;
+  color: var(--ink-dim);
+}
+
+/* ── honesty / provenance ── */
+
+.honesty p, .provenance p {
+  color: var(--ink-dim);
+  margin-bottom: 16px;
+  max-width: 640px;
+}
+
+.honesty a, .provenance a {
+  color: var(--stone);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.refnote {
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink-faint) !important;
+}
+
+/* ── footer ── */
+
+footer {
+  padding: 56px 0 64px;
+  text-align: center;
+}
+
+.epigraph {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--stone);
+  margin-bottom: 20px;
+}
+
+.footlinks { font-size: 14px; color: var(--ink-faint); }
+
+.footlinks a {
+  color: var(--ink-dim);
+  text-decoration: none;
+}
+
+.footlinks a:hover { color: var(--stone); }
+
+/* ── small screens ── */
+
+@media (max-width: 600px) {
+  .pillars .grid { grid-template-columns: 1fr; }
+  .hero { padding: 64px 0 56px; }
+  .term pre { font-size: 11.5px; }
+  .cmdline { flex-direction: column; align-items: stretch; }
+  .copybtn { align-self: flex-end; }
+}
